@@ -31,12 +31,12 @@ Every run of the `AyurvedicClinicalAgent` generates a new directory in `logs/ses
 
 #### Log Artifacts:
 1.  **`conversation.md`**: A human-readable history of the interaction between the patient and the orchestrator.
-2.  **`tool_calls.json`**: Captures every input and output for the 5 clinical tools (Resolution, Retrieval, Similarity, Clarification, Exploration).
+2.  **`tool_calls.json`**: Captures every input and output for the clinical tools (Resolution, Retrieval, Similarity, Ranking, Exploration).
 3.  **`graph_queries.json`**: Every Cypher query executed against Neo4j, including parameters and result counts.
 4.  **`retrieved_context.json`**: The raw data extracted from the graphs that informed the Agent's reasoning.
 5.  **`decisions.json`**: Technical rationales for ranking candidates and choosing follow-up questions.
 6.  **`final_response.md`**: The exact diagnostic report delivered to the user.
-7.  **`metadata.json`**: Model version (`gemini-2.5-flash`), session duration, and token consumption metrics.
+7.  **`metadata.json`**: Model information, session duration, and token consumption metrics.
 
 ### Instrumentation Strategy
 Observability is baked into the core classes:

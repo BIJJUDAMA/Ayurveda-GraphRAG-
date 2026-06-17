@@ -17,7 +17,6 @@ graph TD
         Resolver[Clinical Entity Resolver]
         --> Retriever[Diagnostic Evidence Retriever]
         --> Similarity[Similarity Engine]
-        --> Interrogator[Interrogator]
         --> Explorer[Evidence Explorer]
     end
 
@@ -44,7 +43,7 @@ graph TD
 ## Core Components
 
 ### 1. Clinical Orchestrator (`AyurvedicClinicalAgent`)
-The "brain" of the system, powered by `gemini-2.5-flash`. It uses a suite of 5 tools to navigate the knowledge graphs, resolve terminology mismatches, and synthesize findings into a diagnostic report.
+The "brain" of the system, powered by Gemini AI. It uses a suite of specialized tools to navigate the knowledge graphs, resolve terminology mismatches, and synthesize findings into a diagnostic report.
 
 ### 2. Knowledge Graph Infrastructure
 A unified Neo4j instance containing three distinct domains:

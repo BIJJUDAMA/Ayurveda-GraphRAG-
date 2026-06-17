@@ -7,7 +7,6 @@ This document serves as a roadmap for engineers to understand the repository's s
 ```text
 C:\My-Files\Internship\grayu\
 ├───Data\                       # Source datasets (CSV, JSONL)
-├───Implementation_Plans\       # Historical phase-by-phase implementation plans
 ├───docs\                       # Documentation (Architecture, Schema, Inventories)
 ├───graph\                      # Neo4j import data and processing scripts
 ├───logs\                       # Session-specific audit trails (JSON/Markdown)
@@ -21,14 +20,15 @@ C:\My-Files\Internship\grayu\
 │   ├───synthesis\              # Cross-graph similarity signals and classification
 │   └───utils\                  # Common utilities (Neo4j client, Logger)
 ├───main.py                     # Primary entry point
-├───PROJECT.md                  # Project vision and architecture roadmap
 └───docker-compose.yml          # Infrastructure orchestration
 ```
 
 ## Module Responsibilities
 
-### 1. The Core Orchestrator (`src/pipeline/`)
-*   **`agent.py`**: The `AyurvedicClinicalAgent` class. This is where the `gemini-2.5-flash` model is initialized with its toolset.
+### 1. The Orchestration Layer (`src/pipeline/`)
+*   **`agent.py`**: The `AyurvedicClinicalAgent` class. This is where Gemini AI is initialized with its toolset for agentic reasoning.
+*   **`orchestrator.py`**: A deterministic `DiagnosticOrchestrator` for procedural reasoning.
+*   **`symptom_processor.py`**: Dedicated module for clinical term extraction.
 *   **`clinical_resolver.py`**: Handles natural language symptom extraction and graph validation.
 *   **`evidence_explorer.py`**: Performs deep graph traversals to find classical references and therapeutic paths.
 
